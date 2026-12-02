@@ -12,8 +12,8 @@
     "db:seed": "node --env-file=.env scripts/seed.mjs",
     "admin:create": "node --env-file=.env scripts/create-admin.mjs",
     "deploy": "NEXT_PUBLIC_IMAGE_CDN=netlify npx --yes netlify-cli@latest build --offline && npx --yes netlify-cli@latest deploy --prod --no-build --dir .netlify/static --skip-functions-cache",
-    "cf:build": "opennextjs-cloudflare build",
-    "cf:preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
+    "cf:build": "NEXT_PUBLIC_IMAGE_CDN=worker opennextjs-cloudflare build",
+    "cf:preview": "npm run cf:build && opennextjs-cloudflare preview",
     "cf:deploy": "opennextjs-cloudflare deploy"
   },
   "engines": {
@@ -21,6 +21,7 @@
   },
   "dependencies": {
     "@libsql/client": "^0.18.0",
+    "@opennextjs/cloudflare": "^1.20.19",
     "bcryptjs": "^3.0.3",
     "jose": "^6.2.18",
     "next": "^16.4.6",
@@ -30,7 +31,6 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@opennextjs/cloudflare": "^1.20.19",
     "sharp": "^0.35.5",
     "wrangler": "^4.170.0"
   }

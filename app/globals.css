@@ -473,6 +473,30 @@ p {
   object-fit: cover;
   object-position: var(--fp, 50% 35%);
 }
+/* Loading placeholder behind every photo until it has arrived. */
+.media::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, 0.65) 50%, transparent 70%) 0 0 / 200% 100%;
+  animation: shimmer 1.4s linear 12;
+}
+.media img {
+  position: relative;
+}
+@keyframes shimmer {
+  from {
+    background-position: 150% 0;
+  }
+  to {
+    background-position: -50% 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .media::before {
+    display: none;
+  }
+}
 .ratio-45 {
   aspect-ratio: 4/5;
 }
@@ -1930,7 +1954,26 @@ button:hover .zoom img {
   place-items: center;
   padding: 0 var(--gutter);
 }
+/* Spinner shown behind the large photo while it loads. */
+.lightbox__stage::before {
+  content: "";
+  position: absolute;
+  top: calc(50% - 20px);
+  left: calc(50% - 20px);
+  width: 40px;
+  height: 40px;
+  border: 3px solid rgba(255, 255, 255, 0.25);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin-photo 0.8s linear infinite;
+}
+@keyframes spin-photo {
+  to {
+    transform: rotate(360deg);
+  }
+}
 .lightbox__stage img {
+  position: relative;
   max-width: 100%;
   max-height: 100%;
   width: auto;

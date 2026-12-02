@@ -10,5 +10,9 @@
   // Variables and secrets are managed in the dashboard; deploys must not remove them.
   "keep_vars": true,
   "workers_dev": true,
-  "observability": { "enabled": true }
+  "observability": { "enabled": true },
+  // Resizes uploaded photos.
+  "images": { "binding": "IMAGES" },
+  // Run next to the Turso database (Mumbai), so each page's queries are short trips.
+  "placement": { "region": "aws:ap-south-1" }
 }
