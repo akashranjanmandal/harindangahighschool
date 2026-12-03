@@ -4,6 +4,7 @@ import { pageMeta } from "@/lib/seo";
 import { paragraphs, initials, fileKind, fileSize } from "@/lib/format";
 import { mediaUrl } from "@/lib/media-url";
 import Img from "@/components/Img";
+import HeroSlider from "@/components/home/HeroSlider";
 import NoticeRow from "@/components/site/NoticeRow";
 import EventCard from "@/components/site/EventCard";
 import TeacherFace from "@/components/site/TeacherFace";
@@ -57,7 +58,7 @@ export default async function Home() {
   const { upcoming, past } = splitEvents(events);
   const featuredEvents = [...upcoming, ...past].slice(0, 3);
   const faces = tree.teaching.slice(0, 5);
-  const slides = (hero.slides || []).filter((s) => s.image).slice(0, 3);
+  const slides = (hero.slides || []).filter((s) => s.image).slice(0, 6);
   const chapters = (culture.chapters || []).filter((c) => c.title).slice(0, 4);
   const milestones = (journey.milestones || []).filter((m) => m.title);
   const facilities = (about.facilities || []).filter((f) => f.title).slice(0, 5);
@@ -122,15 +123,7 @@ export default async function Home() {
               </div>
             )}
           </div>
-          {slides.length > 0 && (
-            <div className="hero__photos">
-              {slides.map((s, i) => (
-                <div className="media" key={s.image + i}>
-                  <Img id={s.image} media={media} priority={i === 0} sizes={i === 0 ? "(min-width:980px) 40vw, 90vw" : "(min-width:980px) 18vw, 40vw"} quality={75} alt={s.caption || ""} />
-                </div>
-              ))}
-            </div>
-          )}
+          {slides.length > 0 && <HeroSlider slides={slides} media={media} />}
         </div>
       </section>
 

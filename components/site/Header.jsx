@@ -118,8 +118,8 @@ export default function Header({ site, nav, logo }) {
           <Link href="/admission" className="btn btn--gold header__cta">
             Admission <Arrow className="arr" />
           </Link>
-          <button ref={btn} className="menu-btn" aria-expanded={open} aria-controls="mobile-menu" onClick={() => setOpen(true)}>
-            Menu
+          <button ref={btn} className="menu-btn" aria-expanded={open} aria-controls="mobile-menu" onClick={() => setOpen(true)} aria-label="Open menu">
+            <span className="menu-btn__label">Menu</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
               <path d="M4 7h16M4 12h16M4 17h16" />
             </svg>
